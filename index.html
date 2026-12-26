@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clever Bill: GST billing, POS and inventory</title>
+<meta name="claude:search" content="Marketing website for Clever Bill, a GST billing, POS and inventory web app. Visitors try a live sample bill, browse features by business task and open the app. Blue and white design with a paper receipt.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fd;--card:#fff;--ink:#111a45;--mute:#525c85;--blue:#3b5bdb;--line:#d5dbf3;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1130;--card:#161d45;--ink:#eef1ff;--mute:#aab3dc;--blue:#8ea2ff;--line:#2c3670;--on:#0c1130}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1130;--card:#161d45;--ink:#eef1ff;--mute:#aab3dc;--blue:#8ea2ff;--line:#2c3670;--on:#0c1130}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif}
+.w{max-width:1100px;margin:auto;padding:0 22px}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(2.7rem,7vw,5rem);font-weight:800}h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:14px}
+p{color:var(--mute);max-width:56ch}a{color:inherit}
+nav{display:flex;justify-content:space-between;align-items:center;padding-block:18px;gap:12px}
+.logo{font-size:1.5rem;font-weight:800;color:var(--blue)}nav div{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none}
+.btn{display:inline-block;background:var(--blue);color:var(--on)!important;padding:13px 22px;border-radius:8px;font-weight:600;text-decoration:none}
+.alt{background:none;color:var(--ink)!important;border:1px solid var(--line)}
+button{font:inherit;cursor:pointer;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center;padding-block:50px 90px}
+.hero p{margin:22px 0 28px;font-size:1.15rem}.hero .btn{margin:0 8px 8px 0}
+.bill{background:var(--card);padding:26px 24px 34px;box-shadow:0 30px 60px -30px #1a2a8066;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.r{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+#items{min-height:130px;border-block:1px dashed var(--line);padding:8px 0;margin-bottom:8px}
+.total{font:800 2rem 'Bricolage Grotesque',sans-serif;border-top:2px solid var(--ink);margin-top:8px}
+section{padding-block:70px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+#panel div{border-top:3px solid var(--blue);padding-top:14px}
+ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:30px;counter-reset:s;margin-top:30px}
+ol li{counter-increment:s}ol li:before{content:counter(s);font:800 3.5rem 'Bricolage Grotesque';color:var(--blue)}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}details p{margin-top:8px}
+.cta{background:#2b43b0;color:#fff;border-radius:20px;padding:60px 30px;text-align:center}.cta p{color:#dfe5ff;margin:0 auto 26px}
+.cta .btn{background:#fff;color:#1c2d80!important}
+footer{padding-block:40px;color:var(--mute)}
+.plans,.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-block:30px 20px}
+.plans>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}.plans>.best{border:3px solid var(--blue)}.plans b{display:block;font:800 3rem 'Bricolage Grotesque',sans-serif;margin-block:10px}.plans p{margin-bottom:20px}
+.why>div{border-top:3px solid var(--blue);padding-top:14px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}nav .hide{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg)}
+body:before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+section{scroll-margin-top:70px}
+.cmp{overflow-x:auto;margin-top:24px}table{width:100%;border-collapse:collapse;background:var(--card);font-variant-numeric:tabular-nums}th,td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left}
+nav .logo{font-size:2rem}nav .logo svg{width:48px;height:48px}
+.brand{font:800 clamp(3.4rem,8.5vw,6.4rem)/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.045em;margin-bottom:18px;white-space:nowrap}
+.brand span{color:var(--blue)}
+.hero h1{font-size:clamp(1.8rem,3.6vw,2.7rem)}
+.hero>div{min-width:0}
+@media(max-width:800px){.brand{font-size:clamp(2.8rem,15vw,5.5rem)}}
+@media(max-width:420px){nav .logo{font-size:1.4rem}nav .logo svg{width:36px;height:36px}nav .btn{padding:9px 14px}}
+.band{background:#111a45;color:#fff;padding-block:70px}.band p{color:#c5ccf0}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:30px}
+.vs>div{border:1px solid #3a4585;border-radius:14px;padding:26px}.vs>div+div{background:#3b5bdb;border-color:#3b5bdb}.vs>div+div p{color:#fff}
+.vs p{padding:8px 0}
+@media(max-width:1000px){nav .hide{display:none}}
+.wa{position:fixed;right:18px;bottom:0;margin-bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#0b6e4f;color:#fff;border-radius:40px;padding:13px 20px;font-weight:600;text-decoration:none;box-shadow:0 10px 24px -8px #0008;z-index:13}
+footer{padding-bottom:100px}
+.hero{--ink:#fff;--mute:#c5ccf0;--line:#3a4585;--blue:#8ea2ff;--on:#0c1130;color:var(--ink);background:#0d1442;box-shadow:0 0 0 100vmax #0d1442;clip-path:inset(0 -100vmax);padding-block:70px 90px}
+.bill{--ink:#111a45;--mute:#525c85;--line:#d5dbf3;--blue:#3b5bdb;--on:#fff;--card:#fff;color:var(--ink);border-radius:14px 14px 0 0;animation:float 6s ease-in-out infinite}
+.bill:hover,.bill:focus-within{animation-play-state:paused}
+#items .r{animation:in .4s ease-out}#items .r:not(:last-child){animation:none}
+.mq{overflow:hidden;background:#3b5bdb;color:#fff;padding-block:16px;font-weight:600;white-space:nowrap}
+.mq div{display:inline-flex;animation:run 28s linear infinite}.mq span{padding-inline:26px}.mq:hover div{animation-play-state:paused}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-block:30px}
+.flow>div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:22px;animation:lit 8s infinite}
+.flow>div:nth-child(2){animation-delay:2s}.flow>div:nth-child(3){animation-delay:4s}.flow>div:nth-child(4){animation-delay:6s}
+.flow i{display:block;font-style:normal;font-size:2rem}
+.chart{display:flex;align-items:flex-end;gap:10px;height:170px;background:var(--card);border-radius:16px;padding:20px}
+.chart b{flex:1;background:linear-gradient(#5c7cfa,#2b43b0);border-radius:6px 6px 0 0;transform-origin:bottom;animation:grow 4s ease-in-out infinite alternate}
+.plans>div,.why>div{transition:transform .2s}.plans>div:hover,.why>div:hover{transform:translateY(-6px)}
+@keyframes float{50%{transform:translateY(-12px)}}@keyframes in{from{opacity:0;transform:translateX(24px)}}
+@keyframes run{to{transform:translateX(-50%)}}@keyframes lit{3%,22%{border-color:#3b5bdb;transform:translateY(-10px);box-shadow:0 18px 30px -18px #3b5bdb}28%{transform:none}}
+@keyframes grow{from{transform:scaleY(.45)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--bg:#f6f6f4;--card:#fff;--ink:#17191c;--mute:#5c6068;--line:#e1e1dd;--blue:#17191c;--on:#fff;--brand:#0b5cf0}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121315;--card:#1b1d20;--ink:#f1f2f3;--mute:#a8acb3;--line:#2f3237;--blue:#f1f2f3;--on:#121315;--brand:#4d8dff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121315;--card:#1b1d20;--ink:#f1f2f3;--mute:#a8acb3;--line:#2f3237;--blue:#f1f2f3;--on:#121315;--brand:#4d8dff}
+.hero{--ink:inherit;color:var(--ink);--ink:#17191c;--mute:#5c6068;--line:#e1e1dd;--blue:#17191c;--on:#fff;background:#fff;box-shadow:0 0 0 100vmax #fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{--ink:#f1f2f3;--mute:#a8acb3;--line:#2f3237;--blue:#f1f2f3;--on:#121315;background:#1b1d20;box-shadow:0 0 0 100vmax #1b1d20}}
+:root[data-theme=dark] .hero{--ink:#f1f2f3;--mute:#a8acb3;--line:#2f3237;--blue:#f1f2f3;--on:#121315;background:#1b1d20;box-shadow:0 0 0 100vmax #1b1d20}
+.bill{--ink:#17191c;--mute:#5c6068;--line:#e1e1dd;--blue:#17191c;--on:#fff;border:1px solid #e1e1dd;box-shadow:0 30px 60px -30px #0004}
+.brand span{color:var(--brand)}
+.band,.cta{background:#17191c}.band p,.cta p{color:#c4c7cc}.cta .btn{color:#17191c!important}
+.vs>div{border-color:#3a3d43}.vs>div+div{background:#fff;border-color:#fff;color:#17191c}.vs>div+div p{color:#34373d}
+.mq{background:var(--card);color:var(--mute);border-block:1px solid var(--line)}
+.chart b{background:var(--ink);opacity:.82}
+@keyframes lit{3%,22%{border-color:var(--ink);transform:translateY(-10px);box-shadow:0 18px 30px -18px #0006}28%{transform:none}}
+</style></head><body>
+<nav class="w"><span class="logo"><svg viewBox="0 0 588 612" aria-hidden="true" style="height:1.4em;width:auto"><defs><linearGradient id="g1" x1="0" x2="1"><stop stop-color="#0a43e0"/><stop offset="1" stop-color="#0079ff"/></linearGradient></defs><path fill="url(#g1)" d="M338 140C350 65 385 16 440 14H500C535 20 556 48 556 80V140Z"/><path fill="url(#g1)" d="M130 20C85 50 68 120 62 200L50 356H370C405 360 405 430 370 435H165C85 437 40 500 25 585H385C475 580 540 480 540 360C540 275 480 218 400 216H318L300 320H85L100 110Z"/><path fill="#fff" stroke="#c9d6f5" stroke-width="4" d="M135 25H315Q335 30 332 60L305 318l-22-12-22 14-22-14-22 14-22-14-22 14-22-14-22 14-22-14-22 12L105 120Q110 60 135 25Z"/><path stroke="#1d6bf5" stroke-width="13" stroke-linecap="round" d="M160 84H293M152 130H282M143 180H270M140 228H268"/></svg>CleverBill</span><div><a class="hide" href="#features">Features</a><a class="hide" href="#start">How it works</a><a class="hide" href="#pricing">Pricing</a><a class="hide" href="#about">About us</a><a class="hide" href="#faq">FAQ</a><a class="hide" href="#contact">Contact</a><a class="btn app" target="_blank" rel="noopener">Open app</a></div></nav>
+<header class="w hero"><div>
+<div class="brand">Clever<span>Bill</span></div>
+<h1>Bill in seconds. Know your business all day.</h1>
+<p>Clever Bill brings GST invoicing, POS billing, stock, purchases and payments together, so every sale updates the whole picture.</p>
+<a class="btn app" target="_blank" rel="noopener">Start with Clever Bill</a><a class="btn alt" target="_blank" rel="noopener" href="https://wa.me/919359986921?text=Hello%2C%20I%20would%20like%20a%20CleverBill%20demo.">Book a demo on WhatsApp</a> <a class="btn alt" href="#features">See what it does</a></div>
+<div class="bill" aria-label="Sample bill demo"><h3>Try the counter</h3><p>Tap an item to add it. Sample prices.</p>
+<div class="chips" id="chips"></div><div id="items"></div>
+<div class="r"><span>Subtotal</span><span id="sub"></span></div><div class="r"><span>CGST</span><span id="c"></span></div><div class="r"><span>SGST</span><span id="s"></span></div>
+<div class="r total"><span>Total</span><span id="t"></span></div><button id="clear">Clear bill</button></div></header>
+<div class="mq" aria-hidden="true"><div><span>✓ GST invoices</span><span>✓ POS billing</span><span>✓ Inventory</span><span>✓ Purchase orders</span><span>✓ Payment reminders</span><span>✓ Quotations</span><span>✓ Multi-branch</span><span>✓ Reports</span><span>✓ GST invoices</span><span>✓ POS billing</span><span>✓ Inventory</span><span>✓ Purchase orders</span><span>✓ Payment reminders</span><span>✓ Quotations</span><span>✓ Multi-branch</span><span>✓ Reports</span></div></div>
+<section class="w"><h2>Watch one sale do four jobs</h2><div class="flow"><div><i aria-hidden="true">🧾</i><h3>Bill the sale</h3><p>Raise a GST invoice.</p></div><div><i aria-hidden="true">📦</i><h3>Stock updates</h3><p>Inventory follows the sale.</p></div><div><i aria-hidden="true">💳</i><h3>Get paid</h3><p>Record payment or send a reminder.</p></div><div><i aria-hidden="true">📊</i><h3>See the picture</h3><p>Open your reports.</p></div></div><div class="chart" role="img" aria-label="Animated illustration of a sales chart"><b style="height:40%;animation-delay:-0.0s"></b><b style="height:55%;animation-delay:-0.35s"></b><b style="height:48%;animation-delay:-0.7s"></b><b style="height:70%;animation-delay:-1.0499999999999998s"></b><b style="height:62%;animation-delay:-1.4s"></b><b style="height:82%;animation-delay:-1.75s"></b><b style="height:76%;animation-delay:-2.0999999999999996s"></b><b style="height:95%;animation-delay:-2.4499999999999997s"></b></div><p>Illustration only, not real sales data.</p></section>
+<div class="band"><div class="w"><h2>Leave the paper shuffle behind</h2><div class="vs">
+<div><h3>Without one system</h3><p>Bills in one book, stock in another.</p><p>Dues remembered from memory.</p><p>Totals added up at closing time.</p></div>
+<div><h3>With Clever Bill</h3><p>Billing and stock share the same records.</p><p>Payment reminders help you follow up.</p><p>Reports show where the business stands.</p></div></div></div></div>
+<section class="w"><h2>Built for shops like yours</h2><div class="why"><div><h3>Kirana and grocery</h3><p>Quick counter bills and an eye on expiry dates.</p></div><div><h3>Electronics and mobile</h3><p>Track items by serial number.</p></div><div><h3>Medical stores</h3><p>Keep watch on dated stock.</p></div><div><h3>Wholesale and distribution</h3><p>Quotations, purchase orders and dues in one place.</p></div></div></section>
+<section class="w" id="features"><h2>One system for the whole shop</h2><p>Pick the part of your day you want to fix.</p>
+<div class="tabs" role="tablist" id="tabs"></div><div id="panel" role="tabpanel"></div></section>
+<section class="w" id="start"><h2>From sign-up to first bill</h2><ol>
+<li><h3>Set up your business</h3><p>Add your business details, GST settings and branches.</p></li>
+<li><h3>Add products and parties</h3><p>Organise items by category and keep customers and suppliers on record.</p></li>
+<li><h3>Start billing</h3><p>Raise invoices at the counter and follow sales, stock and dues in reports.</p></li></ol></section>
+<section class="w"><h2>Run it with confidence</h2><div class="why"><div><h3>Separate staff logins</h3><p>Each team member signs in with their own account.</p></div><div><h3>Payments through Razorpay</h3><p>Online payments go through an established payment gateway.</p></div><div><h3>Share bills easily</h3><p>Send customers their invoices and sales documents online.</p></div></div></section>
+<section class="w" id="pricing"><h2>Simple plans in rupees</h2><p>Choose how long you want to pay for.</p><div class="plans"><div><h3>1 month</h3><b>₹299</b><p>30 days of access.</p><a class="btn alt app" target="_blank" rel="noopener">Choose 1 month</a></div><div><h3>3 months</h3><b>₹799</b><p>90 days. Save ₹98 against monthly.</p><a class="btn alt app" target="_blank" rel="noopener">Choose 3 months</a></div><div class="best"><h3>6 months</h3><b>₹1,500</b><p>180 days. Save ₹294 against monthly.</p><a class="btn app" target="_blank" rel="noopener">Choose 6 months</a></div></div><p>Want to try first? A 3-day trial costs ₹2, once per business.</p><div class="cmp"><table><tr><th>Compare plans</th><th>1 month</th><th>3 months</th><th>6 months</th></tr><tr><td>Price</td><td>₹299</td><td>₹799</td><td>₹1,500</td></tr><tr><td>Days of access</td><td>30</td><td>90</td><td>180</td></tr><tr><td>Cost per month, approx.</td><td>₹299</td><td>₹266</td><td>₹250</td></tr></table></div></section>
+<section class="w" id="about"><h2>About Clever Bill</h2><p>Running a business should not mean one notebook for sales, another for stock and a third for dues. Clever Bill puts them in one place, so owners can spend less time on paperwork and more time with customers.</p><div class="why"><div><h3>Made for Indian billing</h3><p>GST invoices, rupee payments and WhatsApp reminders fit the way you already work.</p></div><div><h3>Grows with you</h3><p>Start at one counter, then add staff and branches.</p></div><div><h3>Everything connected</h3><p>Sales, purchases, stock and money share the same records.</p></div></div></section>
+<section class="w" id="faq"><h2>Questions owners ask</h2>
+<details><summary>Does it handle GST?</summary><p>Yes. Clever Bill is built around GST invoicing, including prices with or without tax.</p></details>
+<details><summary>Can I run more than one branch?</summary><p>Yes. It supports branches and stock transfers between them.</p></details>
+<details><summary>Do I need to install anything?</summary><p>The web app runs in your browser.</p></details>
+<details><summary>Is there a free trial?</summary><p>There is a 3-day trial for ₹2, available once per business. After that, choose a paid plan.</p></details></section>
+<section class="w" id="contact"><h2>Talk to us</h2><p>Questions about plans, setup or billing? Write or message us.</p><div class="why"><div><h3>Email</h3><p><a href="mailto:kantilalkamble73@gmail.com">kantilalkamble73@gmail.com</a></p></div><div><h3>WhatsApp</h3><p><a href="https://wa.me/919359986921" target="_blank" rel="noopener">+91 93599 86921</a></p></div></div></section>
+<section class="w" id="policies"><h2>Policies</h2>
+<details><summary>Privacy policy</summary><p>We use the business and contact details you give us to run your account and support you. Payments are processed through Razorpay. To ask about, correct or remove your data, email us at the address above.</p></details>
+<details><summary>Terms of use</summary><p>You are responsible for keeping your login safe and for the accuracy of the bills, prices and tax details you enter. Paid access lasts for the period of the plan you choose.</p></details>
+<details><summary>Refunds and cancellation</summary><p>For a refund or cancellation request, or a payment problem, email us with your business name and payment reference. We will review it and reply.</p></details></section>
+<div class="w"><section class="cta"><h2>Your next bill can be a clever one</h2><p>Open the app and set up your business.</p><a class="btn app" target="_blank" rel="noopener">Open Clever Bill</a></section></div>
+<footer class="w"><span class="logo"><svg viewBox="0 0 588 612" aria-hidden="true" style="height:1.4em;width:auto"><defs><linearGradient id="g2" x1="0" x2="1"><stop stop-color="#0a43e0"/><stop offset="1" stop-color="#0079ff"/></linearGradient></defs><path fill="url(#g2)" d="M338 140C350 65 385 16 440 14H500C535 20 556 48 556 80V140Z"/><path fill="url(#g2)" d="M130 20C85 50 68 120 62 200L50 356H370C405 360 405 430 370 435H165C85 437 40 500 25 585H385C475 580 540 480 540 360C540 275 480 218 400 216H318L300 320H85L100 110Z"/><path fill="#fff" stroke="#c9d6f5" stroke-width="4" d="M135 25H315Q335 30 332 60L305 318l-22-12-22 14-22-14-22 14-22-14-22 14-22-14-22 14-22-14-22 12L105 120Q110 60 135 25Z"/><path stroke="#1d6bf5" stroke-width="13" stroke-linecap="round" d="M160 84H293M152 130H282M143 180H270M140 228H268"/></svg>CleverBill</span><p>Smart billing for modern businesses.</p><p><a href="mailto:kantilalkamble73@gmail.com">kantilalkamble73@gmail.com</a><br><a href="https://wa.me/919359986921" target="_blank" rel="noopener">WhatsApp +91 93599 86921</a></p></footer>
+<a class="wa" href="https://wa.me/919359986921" target="_blank" rel="noopener">Chat on WhatsApp</a>
+<script>
+const $=i=>document.getElementById(i);
+document.querySelectorAll('.app').forEach(a=>a.href='https://clever-bill-web.onrender.com/');
+const P=[['Rice 5 kg',420,5],['Cooking oil 1 L',165,5],['Shampoo',210,18],['LED bulb',120,18]];let q={};
+const m=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+function draw(){let s=0,x=0,h='';for(const i in q){const[n,p,g]=P[i],v=p*q[i];s+=v;x+=v*g/100;h+=`<div class="r"><span>${n} × ${q[i]} <small>(${g}% GST)</small></span><span>${m(v)}</span></div>`}
+$('items').innerHTML=h||'<p>Your bill is empty.</p>';$('sub').textContent=m(s);$('c').textContent=$('s').textContent=m(x/2);$('t').textContent=m(s+x)}
+P.forEach((p,i)=>{const b=document.createElement('button');b.textContent='+ '+p[0];b.onclick=()=>{q[i]=(q[i]||0)+1;draw()};$('chips').append(b)});
+$('clear').onclick=()=>{q={};draw()};q={0:1};draw();let n=0;const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const auto=setInterval(()=>{if(calm)return;n=(n+1)%5;if(n===4)q={0:1};else q[n%4]=1;draw()},2200);
+document.querySelector('.bill').addEventListener('pointerdown',()=>clearInterval(auto));document.querySelector('.bill').addEventListener('focusin',()=>clearInterval(auto));
+const F={'Sell':[['POS billing','A fast counter screen for walk-in sales.'],['GST invoices','Clear tax invoices you can share with customers.'],['Quotations','Send quotes and keep sales documents together.'],['Recurring invoices','Schedule bills that repeat.']],
+'Stock':[['Inventory','Track products, categories and quantities.'],['Serial numbers','Follow individual items by serial.'],['Expiry tracking','Keep an eye on dated goods.'],['Branch transfers','Move stock between locations.']],
+'Buy':[['Purchases','Record purchases and attach the supplier’s bill.'],['Purchase orders','Order from suppliers with a proper document.'],['Requests for quotation','Ask suppliers for prices before you buy.'],['Returns','Handle sales and purchase returns.']],
+'Get paid':[['Online payments','Collect through Razorpay.'],['Payment reminders','Follow up on dues, including over WhatsApp.'],['Cash and bank','See where your money sits.'],['Loyalty','Reward repeat customers.']],
+'Understand':[['Reports','Review sales and financial reports.'],['Analytics','Spot what is selling.'],['Expenses','Record running costs.'],['Team access','Give employees their own logins.']]};
+function show(k){[...$('tabs').children].forEach(b=>b.setAttribute('aria-selected',b.textContent===k));$('panel').innerHTML=F[k].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}
+Object.keys(F).forEach(k=>{const b=document.createElement('button');b.role='tab';b.textContent=k;b.onclick=()=>show(k);$('tabs').append(b)});show('Sell');
+</script></body></html>
